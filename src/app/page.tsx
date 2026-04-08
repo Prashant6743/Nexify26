@@ -15,16 +15,26 @@ export default function Home() {
       {/* ── Hero Section ── */}
       <section className="container mx-auto px-6 pt-16 pb-28 flex flex-col items-center text-center relative mt-8 z-10 w-full">
 
-        {/* Planet Purple – top right */}
+
+        {/* Pixel Statue – top right, mask-blended */}
         <div
           className="absolute right-[-60px] top-[-40px] w-[320px] h-[320px] md:w-[500px] md:h-[500px] pointer-events-none z-0"
-          style={{ animation: 'float 10s ease-in-out infinite' }}
+          style={{
+            animation: 'float 10s ease-in-out infinite',
+            WebkitMaskImage:
+              'radial-gradient(ellipse 68% 70% at 50% 45%, black 28%, rgba(0,0,0,0.8) 46%, rgba(0,0,0,0.35) 62%, transparent 78%)',
+            maskImage:
+              'radial-gradient(ellipse 68% 70% at 50% 45%, black 28%, rgba(0,0,0,0.8) 46%, rgba(0,0,0,0.35) 62%, transparent 78%)',
+          }}
         >
           <Image
-            src="/planet-purple.png"
-            alt="Purple Planet"
+            src="/pixel-statue.png"
+            alt="Pixel Statue"
             fill
-            className="object-contain drop-shadow-[0_0_80px_rgba(176,0,255,0.5)]"
+            className="object-contain"
+            style={{
+              filter: 'drop-shadow(0 0 24px rgba(192,255,0,0.55)) drop-shadow(0 0 50px rgba(176,0,255,0.35)) brightness(1.06)',
+            }}
             priority
           />
         </div>
@@ -32,20 +42,29 @@ export default function Home() {
         {/* Asteroid – left floating */}
         <div
           className="absolute left-[-30px] top-[30%] w-[120px] h-[120px] md:w-[180px] md:h-[180px] pointer-events-none z-0 hidden md:block"
-          style={{ animation: 'float 8s ease-in-out infinite 2s' }}
+          style={{
+            animation: 'float 8s ease-in-out infinite 2s',
+            WebkitMaskImage: 'radial-gradient(ellipse 65% 65% at 50% 50%, black 30%, rgba(0,0,0,0.6) 55%, transparent 75%)',
+            maskImage: 'radial-gradient(ellipse 65% 65% at 50% 50%, black 30%, rgba(0,0,0,0.6) 55%, transparent 75%)',
+          }}
         >
           <Image
             src="/asteroid.png"
             alt="Asteroid"
             fill
-            className="object-contain drop-shadow-[0_0_30px_rgba(192,255,0,0.3)] rotate-12"
+            className="object-contain rotate-12"
+            style={{ filter: 'drop-shadow(0 0 20px rgba(176,0,255,0.6)) brightness(1.05)' }}
           />
         </div>
 
         {/* Small asteroid – lower */}
         <div
           className="absolute right-[15%] bottom-10 w-[60px] h-[60px] md:w-[100px] md:h-[100px] pointer-events-none z-0"
-          style={{ animation: 'float 12s ease-in-out infinite 4s' }}
+          style={{
+            animation: 'float 12s ease-in-out infinite 4s',
+            WebkitMaskImage: 'radial-gradient(ellipse 65% 65% at 50% 50%, black 30%, rgba(0,0,0,0.6) 55%, transparent 75%)',
+            maskImage: 'radial-gradient(ellipse 65% 65% at 50% 50%, black 30%, rgba(0,0,0,0.6) 55%, transparent 75%)',
+          }}
         >
           <Image
             src="/asteroid.png"
@@ -222,7 +241,13 @@ export default function Home() {
           <span className="font-display text-6xl md:text-8xl text-brand-lime drop-shadow-[0_0_20px_rgba(192,255,0,0.6)]">?</span>
           {/* Orbiting asteroid */}
           <div className="absolute inset-0 animate-spin-slow">
-            <div className="absolute -top-3 left-1/2 w-6 h-6">
+            <div
+              className="absolute -top-3 left-1/2 w-6 h-6"
+              style={{
+                WebkitMaskImage: 'radial-gradient(circle 40% at 50% 50%, black 35%, transparent 70%)',
+                maskImage: 'radial-gradient(circle 40% at 50% 50%, black 35%, transparent 70%)',
+              }}
+            >
               <Image src="/asteroid.png" alt="" fill className="object-contain" />
             </div>
           </div>
@@ -261,15 +286,60 @@ export default function Home() {
         {/* Floating asteroids */}
         <div
           className="absolute left-0 top-0 w-36 h-36 md:w-52 md:h-52 pointer-events-none hidden lg:block"
-          style={{ animation: 'float 9s ease-in-out infinite 1s' }}
+          style={{
+            animation: 'float 9s ease-in-out infinite 1s',
+            WebkitMaskImage: 'radial-gradient(ellipse 65% 65% at 50% 50%, black 30%, rgba(0,0,0,0.6) 55%, transparent 75%)',
+            maskImage: 'radial-gradient(ellipse 65% 65% at 50% 50%, black 30%, rgba(0,0,0,0.6) 55%, transparent 75%)',
+          }}
         >
-          <Image src="/asteroid.png" alt="" fill className="object-contain opacity-50 rotate-45 drop-shadow-[0_0_20px_rgba(192,255,0,0.3)]" />
+          <Image src="/asteroid.png" alt="" fill className="object-contain opacity-50 rotate-45"
+            style={{ filter: 'drop-shadow(0 0 16px rgba(176,0,255,0.5))' }} />
         </div>
         <div
           className="absolute right-5 bottom-0 w-24 h-24 pointer-events-none hidden lg:block"
-          style={{ animation: 'float 11s ease-in-out infinite 3s' }}
+          style={{
+            animation: 'float 11s ease-in-out infinite 3s',
+            WebkitMaskImage: 'radial-gradient(ellipse 65% 65% at 50% 50%, black 30%, rgba(0,0,0,0.6) 55%, transparent 75%)',
+            maskImage: 'radial-gradient(ellipse 65% 65% at 50% 50%, black 30%, rgba(0,0,0,0.6) 55%, transparent 75%)',
+          }}
         >
           <Image src="/asteroid.png" alt="" fill className="object-contain opacity-40 -rotate-20" />
+        </div>
+
+        {/* Pixel Coin – large right float */}
+        <div
+          className="absolute right-[-30px] top-1/2 -translate-y-1/2 w-[180px] h-[180px] md:w-[260px] md:h-[260px] pointer-events-none hidden lg:block"
+          style={{
+            animation: 'float 7s ease-in-out infinite 1.5s',
+            WebkitMaskImage: 'radial-gradient(ellipse 70% 70% at 50% 50%, black 35%, rgba(0,0,0,0.7) 55%, transparent 76%)',
+            maskImage: 'radial-gradient(ellipse 70% 70% at 50% 50%, black 35%, rgba(0,0,0,0.7) 55%, transparent 76%)',
+          }}
+        >
+          <Image
+            src="/pixel-coin.png"
+            alt="Pixel Coin"
+            fill
+            className="object-contain"
+            style={{ filter: 'drop-shadow(0 0 14px rgba(192,255,0,0.35)) drop-shadow(0 0 28px rgba(192,255,0,0.15)) brightness(1.03)' }}
+          />
+        </div>
+
+        {/* Pixel Coin – small left accent */}
+        <div
+          className="absolute left-8 bottom-12 w-[80px] h-[80px] pointer-events-none hidden md:block"
+          style={{
+            animation: 'spin-slow 10s linear infinite',
+            WebkitMaskImage: 'radial-gradient(ellipse 70% 70% at 50% 50%, black 35%, rgba(0,0,0,0.6) 58%, transparent 78%)',
+            maskImage: 'radial-gradient(ellipse 70% 70% at 50% 50%, black 35%, rgba(0,0,0,0.6) 58%, transparent 78%)',
+          }}
+        >
+          <Image
+            src="/pixel-coin.png"
+            alt=""
+            fill
+            className="object-contain opacity-60"
+            style={{ filter: 'drop-shadow(0 0 8px rgba(192,255,0,0.25))' }}
+          />
         </div>
 
         <div className="flex items-center gap-4 mb-4">
@@ -278,7 +348,7 @@ export default function Home() {
           <div className="h-px w-16 bg-gradient-to-l from-transparent to-brand-lime/50" />
         </div>
         <h2 className="font-display text-3xl md:text-5xl text-white uppercase text-center mb-16">
-          THE <span className="text-gradient-space">PRIZE VAULT</span>
+          THE <span style={{ color: "#C0FF00" }}>PRIZE VAULT</span>
         </h2>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 w-full max-w-5xl">
@@ -297,14 +367,7 @@ export default function Home() {
                 boxShadow: `0 0 40px ${prize.glow}, inset 0 1px 0 rgba(255,255,255,0.05)`,
               }}
             >
-              {prize.featured && (
-                <div
-                  className="absolute -top-3 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full font-body text-xs tracking-widest"
-                  style={{ background: prize.color, color: '#000' }}
-                >
-                  TOP PRIZE
-                </div>
-              )}
+
               <span className="text-4xl mb-4">{prize.pos}</span>
               <span className="font-body text-text-dim text-xs uppercase tracking-widest mb-3">{prize.label}</span>
               <span
@@ -418,7 +481,7 @@ export default function Home() {
             <div className="h-px w-16 bg-gradient-to-l from-transparent to-brand-lime/50" />
           </div>
           <h2 className="font-display text-3xl md:text-4xl text-white uppercase tracking-widest text-center">
-            OUR <span className="text-gradient-lime-purple">SPONSORS</span>
+            OUR <span >SPONSORS</span>
           </h2>
         </div>
         <div className="relative w-full">
@@ -432,7 +495,7 @@ export default function Home() {
                     { src: "/sponsors/codxpert.png", name: "CodXpert", glow: "rgba(26,79,184,0.4)" },
                     { src: "/sponsors/redbull.png", name: "Red Bull", glow: "rgba(204,0,0,0.4)" },
                     { src: "/sponsors/duality.png", name: "Duality", glow: "rgba(74,71,224,0.4)" },
-                    { src: "/sponsors/mobbin.png", name: "Mobbin", glow: "rgba(255,255,255,0.2)" },
+                    { src: "/sponsors/mobbin.webp", name: "Mobbin", glow: "rgba(255,255,255,0.2)" },
                   ].map((sponsor, idx) => (
                     <div
                       key={`${setIdx}-${idx}`}
@@ -502,7 +565,18 @@ export default function Home() {
           <div className="h-px w-16 bg-gradient-to-l from-transparent to-brand-lime/50" />
         </div>
         <h2 className="font-display text-2xl md:text-4xl uppercase text-white tracking-widest mb-16 text-center px-6">
-          GLIMPSE OF <span className="text-gradient-space">NEXIFY'25</span>
+          GLIMPSE OF{' '}
+          <span
+            style={{
+              background: 'linear-gradient(90deg, #C0FF00 0%, #00ffb3 50%, #00e5ff 100%)',
+              WebkitBackgroundClip: 'text',
+              WebkitTextFillColor: 'transparent',
+              backgroundClip: 'text',
+              filter: 'drop-shadow(0 0 12px rgba(192,255,0,0.7)) drop-shadow(0 0 28px rgba(0,229,255,0.4))',
+            }}
+          >
+            NEXIFY&apos;25
+          </span>
         </h2>
 
         <div className="w-[115%] relative transform rotate-[2deg] overflow-hidden">
@@ -528,9 +602,7 @@ export default function Home() {
                     >
                       <Image src={img.src} alt={img.label} fill className="object-cover transition-transform duration-500 group-hover:scale-105" sizes="260px" />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
-                      <div className="absolute inset-x-0 bottom-0 p-2 translate-y-full group-hover:translate-y-0 transition-transform duration-300">
-                        <span className="font-display text-[9px] text-brand-lime uppercase tracking-widest">{img.label}</span>
-                      </div>
+
                     </div>
                   ))}
                 </div>
@@ -558,12 +630,27 @@ export default function Home() {
           <Image src="/planet-purple.png" alt="" fill className="object-contain" />
         </div>
 
-        {/* Floating asteroid */}
+        {/* Retro PC – mask-image blend into background */}
         <div
-          className="relative w-60 h-60 md:w-80 md:h-80 flex-shrink-0"
-          style={{ animation: 'float 9s ease-in-out infinite' }}
+          className="relative w-64 h-64 md:w-[400px] md:h-[400px] flex-shrink-0"
+          style={{
+            animation: 'float 9s ease-in-out infinite',
+            WebkitMaskImage:
+              'radial-gradient(ellipse 72% 70% at 54% 54%, black 30%, rgba(0,0,0,0.85) 48%, rgba(0,0,0,0.4) 62%, transparent 78%)',
+            maskImage:
+              'radial-gradient(ellipse 72% 70% at 54% 54%, black 30%, rgba(0,0,0,0.85) 48%, rgba(0,0,0,0.4) 62%, transparent 78%)',
+          }}
         >
-          <Image src="/asteroid.png" alt="Asteroid" fill className="object-contain drop-shadow-[0_0_40px_rgba(192,255,0,0.3)]" />
+          <Image
+            src="/retro-pc.png"
+            alt="Retro PC"
+            fill
+            className="object-contain"
+            style={{
+              filter:
+                'drop-shadow(0 0 24px rgba(0,229,100,0.5)) drop-shadow(0 0 48px rgba(176,0,255,0.3)) brightness(1.08) contrast(1.02)',
+            }}
+          />
         </div>
 
         <div className="flex flex-col w-full max-w-lg text-center md:text-left relative gap-6">
@@ -575,77 +662,8 @@ export default function Home() {
             Reach out to us — we&apos;re happy to help. Join our WhatsApp group for live updates or drop us an email.
           </p>
 
-          {[
-            {
-              href: "https://chat.whatsapp.com/CPjDgtgFlK1Aex7A0fPkdR?mode=gi_t",
-              target: "_blank",
-              color: '#25D366',
-              label: 'Join WhatsApp Group',
-              sub: 'Live updates & discussions',
-              icon: (
-                <svg viewBox="0 0 24 24" fill="currentColor" className="w-5 h-5">
-                  <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
-                </svg>
-              ),
-            },
-            {
-              href: "mailto:altrixclub@altaschool.tech",
-              color: '#C0FF00',
-              label: 'Write Us an Email',
-              sub: 'altrixclub@altaschool.tech',
-              icon: (
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" className="w-5 h-5" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-                </svg>
-              ),
-            },
-            {
-              href: "https://wa.me/916299109213",
-              target: "_blank",
-              color: '#B000FF',
-              label: 'Contact for Queries',
-              sub: '+91 62991 09213',
-              icon: (
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" className="w-5 h-5" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
-                </svg>
-              ),
-            },
-          ].map((item, i) => (
-            <a
-              key={i}
-              href={item.href}
-              target={item.target}
-              rel={item.target === '_blank' ? 'noopener noreferrer' : undefined}
-              className="group flex items-center gap-4 w-full rounded-2xl p-5 transition-all duration-300 hover:-translate-y-1"
-              style={{
-                background: 'rgba(4,4,26,0.5)',
-                backdropFilter: 'blur(16px)',
-                border: `1px solid rgba(${item.color === '#25D366' ? '37,211,102' : item.color === '#C0FF00' ? '192,255,0' : '176,0,255'},0.15)`,
-              }}
-              onMouseEnter={(e) => {
-                (e.currentTarget as HTMLElement).style.boxShadow = `0 0 30px ${item.color}30`;
-                (e.currentTarget as HTMLElement).style.borderColor = `${item.color}40`;
-              }}
-              onMouseLeave={(e) => {
-                (e.currentTarget as HTMLElement).style.boxShadow = '';
-                (e.currentTarget as HTMLElement).style.borderColor = '';
-              }}
-            >
-              <div
-                className="w-12 h-12 rounded-2xl flex items-center justify-center flex-shrink-0 transition-all duration-300 group-hover:scale-110"
-                style={{ background: `${item.color}15`, color: item.color, boxShadow: `0 0 16px ${item.color}30` }}
-              >
-                {item.icon}
-              </div>
-              <div className="flex flex-col text-left">
-                <span className="font-display text-xs tracking-widest uppercase" style={{ color: item.color }}>{item.label}</span>
-                <span className="font-body text-text-dim text-xs mt-0.5">{item.sub}</span>
-              </div>
-              <svg className="w-4 h-4 text-white/20 ml-auto group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-              </svg>
-            </a>
+          {HOME_CONTACT_CARDS.map((item, i) => (
+            <HomeContactCard key={i} {...item} />
           ))}
         </div>
       </section>
@@ -656,5 +674,129 @@ export default function Home() {
         onSuccess={markCompleted}
       />
     </div>
+  );
+}
+
+/* ── Home contact card data ── */
+const HOME_CONTACT_CARDS = [
+  {
+    href: 'https://chat.whatsapp.com/CPjDgtgFlK1Aex7A0fPkdR?mode=gi_t',
+    target: '_blank' as const,
+    color: '#25D366',
+    label: 'Join WhatsApp Group',
+    sub: 'Live updates & discussions',
+    icon: (
+      <svg viewBox="0 0 24 24" fill="currentColor" className="w-5 h-5">
+        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
+      </svg>
+    ),
+  },
+  {
+    href: 'mailto:altrixclub@altaschool.tech',
+    target: undefined,
+    color: '#C0FF00',
+    label: 'Write Us an Email',
+    sub: 'altrixclub@altaschool.tech',
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" className="w-5 h-5" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round">
+        <path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+      </svg>
+    ),
+  },
+  {
+    href: 'https://wa.me/916299109213',
+    target: '_blank' as const,
+    color: '#B000FF',
+    label: 'Contact for Queries',
+    sub: '+91 62991 09213',
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" className="w-5 h-5" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round">
+        <path d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+      </svg>
+    ),
+  },
+];
+
+/* ── Individual home contact card ── */
+function HomeContactCard({
+  href, target, color, label, sub, icon,
+}: {
+  href: string;
+  target?: '_blank';
+  color: string;
+  label: string;
+  sub: string;
+  icon: React.ReactNode;
+}) {
+  const [hovered, setHovered] = React.useState(false);
+
+  return (
+    <a
+      href={href}
+      target={target}
+      rel={target === '_blank' ? 'noopener noreferrer' : undefined}
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+      className="relative rounded-2xl p-5 flex items-center gap-4 w-full"
+      style={{
+        background: hovered ? 'rgba(255,255,255,0.04)' : 'rgba(255,255,255,0.02)',
+        border: hovered ? `1px solid ${color}40` : '1px solid rgba(255,255,255,0.07)',
+        backdropFilter: 'blur(16px)',
+        transition: 'background 0.25s ease, border-color 0.25s ease, transform 0.25s ease',
+        transform: hovered ? 'translateY(-2px)' : 'translateY(0)',
+        textDecoration: 'none',
+        cursor: 'pointer',
+      }}
+    >
+      {/* Icon */}
+      <div
+        style={{
+          width: 44,
+          height: 44,
+          borderRadius: 12,
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          flexShrink: 0,
+          color,
+          background: hovered ? `${color}18` : `${color}0d`,
+          border: hovered ? `1px solid ${color}35` : `1px solid ${color}18`,
+          transition: 'background 0.25s ease, border-color 0.25s ease',
+        }}
+      >
+        {icon}
+      </div>
+
+      {/* Text */}
+      <div className="flex flex-col text-left flex-1 min-w-0">
+        <span
+          className="font-display text-xs tracking-widest uppercase"
+          style={{ color: hovered ? color : `${color}cc`, transition: 'color 0.25s ease' }}
+        >
+          {label}
+        </span>
+        <span
+          className="font-body text-xs mt-0.5 truncate"
+          style={{ color: hovered ? 'rgba(255,255,255,0.55)' : 'rgba(255,255,255,0.30)', transition: 'color 0.25s ease' }}
+        >
+          {sub}
+        </span>
+      </div>
+
+      {/* Arrow */}
+      <svg
+        className="w-4 h-4 flex-shrink-0"
+        style={{
+          color: hovered ? color : 'rgba(255,255,255,0.20)',
+          transform: hovered ? 'translateX(3px)' : 'translateX(0)',
+          transition: 'color 0.25s ease, transform 0.25s ease',
+        }}
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke="currentColor"
+      >
+        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 18l6-6-6-6" />
+      </svg>
+    </a>
   );
 }

@@ -172,44 +172,74 @@ function SpaceContactCard({
   sublabel: string;
   icon: React.ReactNode;
 }) {
+  const [hovered, setHovered] = React.useState(false);
+
   return (
     <a
       href={href}
       target={target}
       rel={target === '_blank' ? 'noopener noreferrer' : undefined}
-      className="relative rounded-2xl p-6 flex items-center gap-5"
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+      className="group relative rounded-2xl p-5 flex items-center gap-5"
       style={{
-        background: 'rgba(4, 4, 26, 0.5)',
-        backdropFilter: 'blur(20px)',
-        border: `1px solid ${color}18`,
-        boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.03)',
+        background: hovered ? 'rgba(255,255,255,0.04)' : 'rgba(255,255,255,0.02)',
+        border: hovered ? `1px solid ${color}40` : '1px solid rgba(255,255,255,0.07)',
+        backdropFilter: 'blur(16px)',
+        transition: 'background 0.25s ease, border-color 0.25s ease, transform 0.25s ease',
+        transform: hovered ? 'translateY(-2px)' : 'translateY(0)',
+        textDecoration: 'none',
+        cursor: 'pointer',
       }}
     >
+      {/* Icon */}
       <div
-        className="w-14 h-14 rounded-2xl flex items-center justify-center flex-shrink-0 relative z-10"
         style={{
-          background: `${color}12`,
-          border: `1px solid ${color}25`,
+          width: 48,
+          height: 48,
+          borderRadius: 14,
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          flexShrink: 0,
           color,
-          boxShadow: `0 0 16px ${color}25`,
+          background: hovered ? `${color}18` : `${color}0d`,
+          border: hovered ? `1px solid ${color}35` : `1px solid ${color}18`,
+          transition: 'background 0.25s ease, border-color 0.25s ease',
         }}
       >
         {icon}
       </div>
 
-      <div className="flex flex-col flex-1 min-w-0 relative z-10">
-        <span className="font-display text-sm tracking-widest uppercase" style={{ color }}>{label}</span>
-        <span className="font-body text-white/35 text-sm mt-1 truncate">{sublabel}</span>
+      {/* Text */}
+      <div className="flex flex-col flex-1 min-w-0">
+        <span
+          className="font-display text-xs tracking-widest uppercase"
+          style={{ color: hovered ? color : `${color}cc` , transition: 'color 0.25s ease' }}
+        >
+          {label}
+        </span>
+        <span
+          className="font-body text-sm mt-0.5 truncate"
+          style={{ color: hovered ? 'rgba(255,255,255,0.55)' : 'rgba(255,255,255,0.30)', transition: 'color 0.25s ease' }}
+        >
+          {sublabel}
+        </span>
       </div>
 
+      {/* Arrow */}
       <svg
-        className="w-5 h-5 flex-shrink-0 relative z-10"
-        style={{ color: `${color}60` }}
+        className="w-4 h-4 flex-shrink-0"
+        style={{
+          color: hovered ? color : 'rgba(255,255,255,0.20)',
+          transform: hovered ? 'translateX(3px)' : 'translateX(0)',
+          transition: 'color 0.25s ease, transform 0.25s ease',
+        }}
         fill="none"
         viewBox="0 0 24 24"
         stroke="currentColor"
       >
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 18l6-6-6-6" />
       </svg>
     </a>
   );
