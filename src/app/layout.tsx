@@ -2,20 +2,21 @@ import type { Metadata } from "next";
 import { Bungee, Space_Grotesk } from "next/font/google";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import SpaceBackground from "@/components/SpaceBackground";
 import "./globals.css";
 
-const bungee = Bungee({ 
+const bungee = Bungee({
   subsets: ["latin"], weight: ["400"],
   variable: "--font-bungee"
 });
-const spaceGrotesk = Space_Grotesk({ 
+const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"], weight: ["400", "500", "600", "700"],
   variable: "--font-space-grotesk"
 });
 
 export const metadata: Metadata = {
-  title: "Designathon '24 | Bigger. Grander. Wilder.",
-  description: "An in-person action packed design hackathon.",
+  title: "Nexify '26 | Launch Into The Future",
+  description: "A 24-hour national-level space-age hackathon. Build. Orbit. Innovate.",
 };
 
 export default function RootLayout({
@@ -25,10 +26,22 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${bungee.variable} ${spaceGrotesk.variable}`}>
-      <body className="font-body text-text-primary bg-void min-h-screen antialiased overflow-x-hidden relative flex flex-col bg-dots">
-        <Navbar />
-        <main className="flex-grow pt-8 relative z-10">{children}</main>
-        <Footer />
+      <body className="font-body text-text-primary bg-void min-h-screen antialiased relative flex flex-col">
+        {/* Space background layers */}
+        <SpaceBackground />
+        <div className="nebula-orb-1" />
+        <div className="nebula-orb-2" />
+        <div className="nebula-orb-3" />
+        {/* Dot grid */}
+        <div className="fixed inset-0 bg-dots opacity-[0.4] pointer-events-none z-0" />
+
+        <div className="relative z-10 flex flex-col min-h-screen">
+          <Navbar />
+          <div className="overflow-x-hidden flex flex-col flex-grow">
+            <main className="flex-grow pt-8 relative">{children}</main>
+            <Footer />
+          </div>
+        </div>
       </body>
     </html>
   );

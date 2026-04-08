@@ -5,7 +5,7 @@ export default function Marquee() {
     <div className="flex shrink-0 animate-marquee items-center justify-around min-w-full">
       {[...Array(10)].map((_, i) => (
         <span key={i} className="mx-4 flex items-center tracking-widest">
-          DESIGNATHON '24 <span className="mx-4 text-brand-purple">◈</span>
+          NEXIFY'26 <span className="mx-4 text-brand-purple">◈</span>
         </span>
       ))}
     </div>
