@@ -308,7 +308,7 @@ export default function Home() {
 
         {/* Pixel Coin – large right float */}
         <div
-          className="absolute right-[-30px] top-1/2 -translate-y-1/2 w-[180px] h-[180px] md:w-[260px] md:h-[260px] pointer-events-none hidden lg:block"
+          className="absolute right-[-30px] top-[20%] w-[180px] h-[180px] md:w-[260px] md:h-[260px] pointer-events-none hidden lg:block"
           style={{
             animation: 'float 7s ease-in-out infinite 1.5s',
             WebkitMaskImage: 'radial-gradient(ellipse 70% 70% at 50% 50%, black 35%, rgba(0,0,0,0.7) 55%, transparent 76%)',
@@ -326,7 +326,7 @@ export default function Home() {
 
         {/* Pixel Coin – small left accent */}
         <div
-          className="absolute left-8 bottom-12 w-[80px] h-[80px] pointer-events-none hidden md:block"
+          className="absolute left-8 top-[30%] w-[80px] h-[80px] pointer-events-none hidden md:block"
           style={{
             animation: 'spin-slow 10s linear infinite',
             WebkitMaskImage: 'radial-gradient(ellipse 70% 70% at 50% 50%, black 35%, rgba(0,0,0,0.6) 58%, transparent 78%)',
@@ -347,38 +347,19 @@ export default function Home() {
           <span className="font-body text-brand-lime text-xs uppercase tracking-[0.3em]">Prize Breakdown</span>
           <div className="h-px w-16 bg-gradient-to-l from-transparent to-brand-lime/50" />
         </div>
-        <h2 className="font-display text-3xl md:text-5xl text-white uppercase text-center mb-16">
+        <h2 className="font-display text-3xl md:text-5xl text-white uppercase text-center mb-0 relative z-30 pointer-events-none">
           THE <span style={{ color: "#C0FF00" }}>PRIZE VAULT</span>
         </h2>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 w-full max-w-5xl">
-          {[
-            { pos: '🏆', label: 'TITLE WINNER', amount: '₹20,000', color: '#C0FF00', glow: 'rgba(192,255,0,0.3)', border: 'rgba(192,255,0,0.3)' },
-            { pos: '🥈', label: 'FIRST RUNNERS UP', amount: '₹15,000', color: '#B000FF', glow: 'rgba(176,0,255,0.4)', border: 'rgba(176,0,255,0.4)', featured: true },
-            { pos: '🥉', label: 'SECOND RUNNERS UP', amount: '₹10,000', color: '#00e5ff', glow: 'rgba(0,229,255,0.25)', border: 'rgba(0,229,255,0.25)' },
-          ].map((prize, i) => (
-            <div
-              key={i}
-              className={`relative flex flex-col items-center text-center p-8 rounded-3xl transition-all duration-300 hover:-translate-y-2 ${prize.featured ? 'scale-105' : ''}`}
-              style={{
-                background: 'rgba(4,4,26,0.6)',
-                backdropFilter: 'blur(20px)',
-                border: `1px solid ${prize.border}`,
-                boxShadow: `0 0 40px ${prize.glow}, inset 0 1px 0 rgba(255,255,255,0.05)`,
-              }}
-            >
-
-              <span className="text-4xl mb-4">{prize.pos}</span>
-              <span className="font-body text-text-dim text-xs uppercase tracking-widest mb-3">{prize.label}</span>
-              <span
-                className="font-display text-4xl md:text-5xl"
-                style={{ color: prize.color, textShadow: `0 0 30px ${prize.color}` }}
-              >
-                {prize.amount}
-              </span>
-              <span className="font-body text-text-dim text-xs mt-3">+ Certificates &amp; Swag</span>
-            </div>
-          ))}
+        <div className="w-full max-w-6xl mx-auto flex justify-center relative -mt-[110px] md:-mt-[210px] -mb-[150px] md:-mb-[350px] z-20 pointer-events-none">
+          <img
+            src="/prize.png"
+            alt="Prize Breakdown"
+            className="w-full h-auto max-w-[1000px] lg:max-w-[1200px] object-contain rounded-3xl"
+            style={{
+              filter: 'drop-shadow(0 0 40px rgba(192,255,0,0.15)) drop-shadow(0 0 20px rgba(176,0,255,0.2))',
+            }}
+          />
         </div>
       </section>
 
@@ -443,7 +424,7 @@ export default function Home() {
       </section>
 
       {/* ── College / Organiser Logo ── */}
-      <section className="w-full py-16 z-10 relative">
+      <section className="w-full py-8 md:py-12 z-10 relative">
         <div className="container mx-auto px-6 flex flex-col items-center gap-8">
           <div className="flex items-center gap-4">
             <div className="h-px w-20 bg-gradient-to-r from-transparent to-brand-purple/50" />
@@ -467,7 +448,7 @@ export default function Home() {
       </section>
 
       {/* ── Sponsors Section ── */}
-      <section className="w-full py-20 z-10 relative overflow-hidden">
+      <section className="w-full py-8 md:py-12 z-10 relative overflow-hidden">
         <div
           className="absolute inset-0 pointer-events-none opacity-30"
           style={{
@@ -521,7 +502,7 @@ export default function Home() {
       </section>
 
       {/* ── Venue ── */}
-      <section className="container mx-auto px-6 py-24 w-full z-10 flex flex-col items-center text-center">
+      <section className="container mx-auto px-6 py-12 md:py-16 w-full z-10 flex flex-col items-center text-center">
         <div className="flex items-center gap-4 mb-4">
           <div className="h-px w-16 bg-gradient-to-r from-transparent to-brand-purple/50" />
           <span className="font-body text-brand-purple text-xs uppercase tracking-[0.3em]">Mission HQ</span>

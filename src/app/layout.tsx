@@ -16,7 +16,18 @@ const spaceGrotesk = Space_Grotesk({
 
 export const metadata: Metadata = {
   title: "Nexify '26 | Launch Into The Future",
-  description: "A 24-hour national-level space-age hackathon. Build. Orbit. Innovate.",
+  description: "A 24-hour national-level cosmic hackathon organized by ALTA School of Technology at Sushant University. Build, orbit, and innovate your ideas into reality.",
+  openGraph: {
+    title: "Nexify '26 | Launch Into The Future",
+    description: "Join the 24-hour cosmic innovation platform at Sushant University. Register for free and conquer the cosmos!",
+    siteName: "Nexify '26",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Nexify '26 | Space-age Innovation Hackathon",
+    description: "A 24-hour national-level cosmic hackathon organized by ALTA School of Technology.",
+  },
 };
 
 export default function RootLayout({

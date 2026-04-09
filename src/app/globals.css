@@ -572,3 +572,10 @@
 .star-sparkle {
   animation: star-sparkle 2s ease-in-out infinite;
 }
+
+/* ─── Hide Next.js Dev Overlay Indicator ─── */
+nextjs-portal,
+#next-logo,
+[data-nextjs-toast] {
+  display: none !important;
+}
