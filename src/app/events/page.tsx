@@ -53,43 +53,43 @@ const THEMES = [
 ];
 
 const ROADMAP = [
-  { id: '01', title: 'Idea Submission',       date: '28 MAR – 10 APR', done: true  },
-  { id: '02', title: 'Q&A & Guidance',        date: '01 APR',          done: true  },
-  { id: '03', title: 'Registration Ends',     date: '08 APR',          done: true  },
-  { id: '04', title: 'Shortlisting Results',  date: '11 APR',          done: true  },
-  { id: '05', title: 'Offline Round Begins',  date: '17 APR',          done: false, active: true },
+  { id: '01', title: 'Idea Submission', date: '28 MAR – 10 APR', done: true },
+  { id: '02', title: 'Q&A & Guidance', date: '01 APR', done: true },
+  { id: '03', title: 'Registration Ends', date: '10 APR', done: true },
+  { id: '04', title: 'Shortlisting Results', date: '13 APR', done: true },
+  { id: '05', title: 'Offline Round Begins', date: '17 APR', done: false, active: true },
 ];
 
 const DAY1 = [
-  { time: '9:00 AM',  label: 'Registrations & Check-ins',  key: true },
-  { time: '10:30 AM', label: 'Speaker Session',             key: false },
-  { time: '11:00 AM', label: 'Hackathon Begins 🚀',         key: true },
-  { time: '2:00 PM',  label: 'Lunch Break 🍱',              key: false },
-  { time: '5:00 PM',  label: 'Evening Fun Event 🎉',        key: true },
-  { time: '6:00 PM',  label: 'Evening Snacks ☕',           key: false },
-  { time: '9:00 PM',  label: 'Dinner 🍽️',                  key: false },
-  { time: 'All Night', label: 'Tea / Coffee Breaks',        key: false },
+  { time: '9:00 AM', label: 'Registrations & Check-ins', key: true },
+  { time: '10:30 AM', label: 'Speaker Session', key: false },
+  { time: '11:00 AM', label: 'Hackathon Begins 🚀', key: true },
+  { time: '2:00 PM', label: 'Lunch Break 🍱', key: false },
+  { time: '5:00 PM', label: 'Evening Fun Event 🎉', key: true },
+  { time: '6:00 PM', label: 'Evening Snacks ☕', key: false },
+  { time: '9:00 PM', label: 'Dinner 🍽️', key: false },
+  { time: 'All Night', label: 'Tea / Coffee Breaks', key: false },
 ];
 
 const DAY2 = [
-  { time: '7:00 AM',  label: 'Breakfast 🍳',                          key: false },
-  { time: '10:30 AM', label: 'Code Freeze 🧊',                        key: true  },
-  { time: '10:30 AM', label: 'Judging Session Begins',                key: false },
-  { time: '1:00 PM',  label: 'Closing Ceremony & Winner Announcement 🏆', key: true },
+  { time: '7:00 AM', label: 'Breakfast 🍳', key: false },
+  { time: '10:30 AM', label: 'Code Freeze 🧊', key: true },
+  { time: '10:30 AM', label: 'Judging Session Begins', key: false },
+  { time: '1:00 PM', label: 'Closing Ceremony & Winner Announcement 🏆', key: true },
 ];
 
 const RULES = [
-  { key: 'TEAM SIZE',            val: '2–4 Members per team', color: '#C0FF00' },
-  { key: 'ELIGIBILITY',         val: 'Open to student developers, designers, freelancers & startup teams.', color: '#ffffff' },
+  { key: 'TEAM SIZE', val: '2–4 Members per team', color: '#C0FF00' },
+  { key: 'ELIGIBILITY', val: 'Open to student developers, designers, freelancers & startup teams.', color: '#ffffff' },
   { key: 'DUALITY AI CHALLENGE', val: 'Mandatory signup for all participants to be eligible for judging.', color: '#C0FF00' },
-  { key: 'SUBMISSION',          val: 'Projects must be open source and address a real-life problem with practical value.', color: '#ffffff' },
+  { key: 'SUBMISSION', val: 'Projects must be open source and address a real-life problem with practical value.', color: '#ffffff' },
 ];
 
 const PRIZES = [
-  { emoji: '🏆', label: 'Title Winner',      amount: '₹20,000', color: '#C0FF00', glow: 'rgba(192,255,0,0.4)' },
-  { emoji: '🥈', label: '1st Runner-Up',     amount: '₹15,000', color: '#B000FF', glow: 'rgba(176,0,255,0.3)' },
-  { emoji: '🥉', label: '2nd Runner-Up',     amount: '₹10,000', color: '#00e5ff', glow: 'rgba(0,229,255,0.25)' },
-  { emoji: '📜', label: 'All Participants',  amount: 'Certs & Swag', color: '#8888aa', glow: 'none' },
+  { emoji: '🏆', label: 'Title Winner', amount: '₹20,000', color: '#C0FF00', glow: 'rgba(192,255,0,0.4)' },
+  { emoji: '🥈', label: '1st Runner-Up', amount: '₹15,000', color: '#B000FF', glow: 'rgba(176,0,255,0.3)' },
+  { emoji: '🥉', label: '2nd Runner-Up', amount: '₹10,000', color: '#00e5ff', glow: 'rgba(0,229,255,0.25)' },
+  { emoji: '📜', label: 'All Participants', amount: 'Certs & Swag', color: '#8888aa', glow: 'none' },
 ];
 
 export default function EventsPage() {
@@ -137,18 +137,18 @@ export default function EventsPage() {
                         background: step.active
                           ? 'rgba(192,255,0,0.15)'
                           : step.done
-                          ? 'rgba(176,0,255,0.1)'
-                          : 'rgba(255,255,255,0.03)',
+                            ? 'rgba(176,0,255,0.1)'
+                            : 'rgba(255,255,255,0.03)',
                         border: step.active
                           ? '1px solid rgba(192,255,0,0.6)'
                           : step.done
-                          ? '1px solid rgba(176,0,255,0.4)'
-                          : '1px solid rgba(255,255,255,0.1)',
+                            ? '1px solid rgba(176,0,255,0.4)'
+                            : '1px solid rgba(255,255,255,0.1)',
                         boxShadow: step.active
                           ? '0 0 20px rgba(192,255,0,0.3)'
                           : step.done
-                          ? '0 0 12px rgba(176,0,255,0.2)'
-                          : 'none',
+                            ? '0 0 12px rgba(176,0,255,0.2)'
+                            : 'none',
                         color: step.active ? '#C0FF00' : step.done ? '#B000FF' : '#555577',
                       }}
                     >

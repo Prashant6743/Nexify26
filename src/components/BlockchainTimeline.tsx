@@ -2,8 +2,8 @@ import React from 'react';
 
 const blocks = [
   { id: "001", title: "Idea Submission", time: "28 MAR - 10 APR", status: "PENDING" },
-  { id: "002", title: "QnA & Guidance", time: "01 APR", status: "PENDING" },
-  { id: "003", title: "Registration Ends", time: "08 APR", status: "PENDING" },
+  { id: "002", title: "QnA & Guidance", time: "12 APR", status: "PENDING" },
+  { id: "003", title: "Registration Ends", time: "10 APR", status: "PENDING" },
   { id: "004", title: "Shortlisting Results", time: "11 APR", status: "PENDING" },
   { id: "005", title: "Offline Round Begins", time: "16 & 17 APR", status: "IMMINENT", active: true },
 ];

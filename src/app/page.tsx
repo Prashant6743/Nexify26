@@ -3,6 +3,7 @@ import React, { useState } from 'react';
 import Image from 'next/image';
 import DualityModal from '@/components/DualityModal';
 import Marquee from '@/components/Marquee';
+import EventCountdown from '@/components/EventCountdown';
 import { useDualityTask } from '@/lib/useDualityTask';
 
 export default function Home() {
@@ -215,8 +216,11 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ── Event Countdown ── */}
+      <EventCountdown />
+
       {/* ── Marquee ── */}
-      <div className="w-full relative z-20 my-8">
+      <div className="w-full relative z-20 mb-8">
         <Marquee />
       </div>
 
@@ -402,7 +406,7 @@ export default function Home() {
             <div className="flex items-center gap-3">
               <span className="font-body text-text-dim text-sm">Registration Deadline:</span>
               <span className="font-display text-brand-lime text-2xl drop-shadow-[0_0_10px_rgba(192,255,0,0.5)]">
-                APRIL 08<sup className="text-xs">TH</sup>
+                APRIL 10<sup className="text-xs">TH</sup>
               </span>
             </div>
             <a
