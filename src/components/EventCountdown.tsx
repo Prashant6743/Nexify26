@@ -1,8 +1,11 @@
 "use client";
 import React, { useEffect, useState } from "react";
 
-// ── Target: April 17, 2026, 9:00 AM IST (= 03:30 UTC) ──────────────────────
-const TARGET = new Date("2026-04-17T03:30:00.000Z").getTime();
+// ── Hackathon start: April 17, 2026, 9:00 AM IST (= 03:30 UTC) ──────────────
+// ── Submission deadline: April 18, 2026, 11:30 AM IST (= 06:00 UTC) ─────────
+const START  = new Date("2026-04-17T03:30:00.000Z").getTime();
+const TARGET = new Date("2026-04-18T06:00:00.000Z").getTime();
+const DURATION = TARGET - START; // 95 400 000 ms  (26.5 hours)
 
 interface TimeLeft {
   days: number;
@@ -45,35 +48,49 @@ export default function EventCountdown() {
     return () => clearInterval(id);
   }, []);
 
-  const isWarning = time.total > 0 && time.total < 86_400_000; // < 24 h
+  // Warning when < 3 hours left (fits a 26.5 h window better than 24 h)
+  const isWarning = time.total > 0 && time.total < 3 * 3_600_000;
   const isLive = time.total <= 0;
+
+  // Progress: how much of the hackathon has elapsed (fills left → right)
+  const elapsed = DURATION - time.total;
+  const progressPct = Math.min(100, (elapsed / DURATION) * 100).toFixed(2);
 
   return (
     <section className="w-full flex flex-col items-center px-4 py-10 relative z-20">
       {/* Section label */}
       <div className="flex flex-col items-center gap-2 mb-5">
         <div className="flex items-center gap-4">
-          <div className="h-px w-16 bg-gradient-to-r from-transparent to-[#B000FF]/50" />
+          <div className="h-px w-16 bg-gradient-to-r from-transparent to-[#C0FF00]/50" />
           <span
             className="text-[10px] sm:text-xs tracking-[0.3em] uppercase font-body"
-            style={{ color: "#B000FF" }}
+            style={{ color: "#C0FF00" }}
           >
-            Event Starts In
+            Submission Deadline
           </span>
-          <div className="h-px w-16 bg-gradient-to-l from-transparent to-[#B000FF]/50" />
+          <div className="h-px w-16 bg-gradient-to-l from-transparent to-[#C0FF00]/50" />
         </div>
-        {/* Offline Round badge */}
+
+        {/* Live badge */}
         <span
-          className="font-display text-[11px] sm:text-sm tracking-[0.35em] uppercase px-4 py-1 rounded-full"
+          className="font-display text-[11px] sm:text-sm tracking-[0.35em] uppercase px-4 py-1 rounded-full flex items-center gap-2"
           style={{
-            background: "rgba(192,255,0,0.07)",
-            border: "1px solid rgba(192,255,0,0.28)",
+            background: "rgba(192,255,0,0.09)",
+            border: "1px solid rgba(192,255,0,0.35)",
             color: "#C0FF00",
-            boxShadow: "0 0 16px rgba(192,255,0,0.12)",
-            letterSpacing: "0.35em",
+            boxShadow: "0 0 20px rgba(192,255,0,0.18)",
+            letterSpacing: "0.3em",
           }}
         >
-          ◈ &nbsp;Offline Round
+          {/* Pulsing green dot */}
+          <span
+            className="w-2 h-2 rounded-full animate-pulse flex-shrink-0"
+            style={{
+              background: "#C0FF00",
+              boxShadow: "0 0 8px #C0FF00",
+            }}
+          />
+          ◈&nbsp;Hackathon Live
         </span>
       </div>
 
@@ -83,9 +100,9 @@ export default function EventCountdown() {
         style={{
           background: "rgba(4,4,26,0.75)",
           backdropFilter: "blur(24px)",
-          border: "1px solid rgba(176,0,255,0.22)",
+          border: "1px solid rgba(192,255,0,0.20)",
           boxShadow:
-            "0 0 80px rgba(176,0,255,0.12), inset 0 1px 0 rgba(255,255,255,0.04)",
+            "0 0 80px rgba(192,255,0,0.10), inset 0 1px 0 rgba(255,255,255,0.04)",
         }}
       >
         {/* Top gradient line */}
@@ -93,17 +110,16 @@ export default function EventCountdown() {
           className="absolute top-0 left-0 right-0 h-[2px]"
           style={{
             background:
-              "linear-gradient(90deg, transparent, #B000FF, #C0FF00, #B000FF, transparent)",
-            opacity: 0.8,
+              "linear-gradient(90deg, transparent, #C0FF00, #B000FF, #C0FF00, transparent)",
+            opacity: 0.9,
           }}
         />
 
-        {/* Bottom progress bar */}
+        {/* Bottom progress bar — shows elapsed hackathon time */}
         <div
           className="absolute bottom-0 left-0 h-[3px] transition-all duration-1000"
           style={{
-            // 5 days baseline
-            width: `${Math.min(100, ((5 * 86400000 - time.total) / (5 * 86400000)) * 100).toFixed(2)}%`,
+            width: `${progressPct}%`,
             background: isWarning
               ? "linear-gradient(90deg, #ff6584, #ff8c69)"
               : "linear-gradient(90deg, #C0FF00, #B000FF)",
@@ -119,26 +135,26 @@ export default function EventCountdown() {
             className="text-center font-display uppercase tracking-[0.3em] text-sm sm:text-base mb-8"
             style={{ color: "rgba(255,255,255,0.4)" }}
           >
-            NEXIFY&apos;26 · 17 APRIL 2026 · 9:00 AM
+            NEXIFY&apos;26 · HACKATHON IN PROGRESS · ENDS 18 APR 11:30 AM
           </p>
 
           {isLive ? (
-            /* ── EVENT IS LIVE ── */
+            /* ── SUBMISSIONS CLOSED ── */
             <div className="flex flex-col items-center gap-4 py-4">
               <div
                 className="text-4xl sm:text-6xl font-display font-black tracking-widest"
                 style={{
-                  background: "linear-gradient(135deg, #C0FF00, #00e5ff)",
+                  background: "linear-gradient(135deg, #ff6584, #ff8c69)",
                   WebkitBackgroundClip: "text",
                   WebkitTextFillColor: "transparent",
                   backgroundClip: "text",
-                  filter: "drop-shadow(0 0 28px rgba(192,255,0,0.7))",
+                  filter: "drop-shadow(0 0 28px rgba(255,101,132,0.7))",
                 }}
               >
-                🚀 WE&apos;RE LIVE!
+                🏁 TIME&apos;S UP!
               </div>
               <p className="font-body text-sm tracking-widest text-white/40 uppercase">
-                NEXIFY&apos;26 IS HAPPENING RIGHT NOW
+                SUBMISSIONS FOR NEXIFY&apos;26 ARE NOW CLOSED
               </p>
             </div>
           ) : (
@@ -156,13 +172,13 @@ export default function EventCountdown() {
                         style={{
                           aspectRatio: "1 / 1.05",
                           background:
-                            "linear-gradient(145deg, rgba(176,0,255,0.10) 0%, rgba(4,4,26,0.8) 100%)",
+                            "linear-gradient(145deg, rgba(192,255,0,0.08) 0%, rgba(4,4,26,0.85) 100%)",
                           border: isWarning
                             ? "1px solid rgba(255,101,132,0.35)"
-                            : "1px solid rgba(176,0,255,0.25)",
+                            : "1px solid rgba(192,255,0,0.22)",
                           boxShadow: isWarning
                             ? "0 0 24px rgba(255,101,132,0.15), inset 0 0 30px rgba(255,101,132,0.05)"
-                            : "0 0 24px rgba(176,0,255,0.1), inset 0 0 30px rgba(176,0,255,0.05)",
+                            : "0 0 24px rgba(192,255,0,0.08), inset 0 0 30px rgba(192,255,0,0.04)",
                         }}
                       >
                         {/* Horizontal separator */}
@@ -171,7 +187,7 @@ export default function EventCountdown() {
                           style={{
                             background: isWarning
                               ? "rgba(255,101,132,0.12)"
-                              : "rgba(176,0,255,0.12)",
+                              : "rgba(192,255,0,0.10)",
                           }}
                         />
                         <span
@@ -180,13 +196,13 @@ export default function EventCountdown() {
                             fontSize: "clamp(1.8rem, 7vw, 4.5rem)",
                             background: isWarning
                               ? "linear-gradient(135deg, #ff6584, #ff8c69)"
-                              : "linear-gradient(135deg, #ffffff 0%, #e0d0ff 40%, #C0FF00 100%)",
+                              : "linear-gradient(135deg, #ffffff 0%, #d0ffb0 40%, #C0FF00 100%)",
                             WebkitBackgroundClip: "text",
                             WebkitTextFillColor: "transparent",
                             backgroundClip: "text",
                             filter: isWarning
                               ? "drop-shadow(0 0 16px rgba(255,101,132,0.5))"
-                              : "drop-shadow(0 0 16px rgba(192,255,0,0.35))",
+                              : "drop-shadow(0 0 16px rgba(192,255,0,0.45))",
                           }}
                         >
                           {pad(val)}
@@ -202,13 +218,8 @@ export default function EventCountdown() {
                       </span>
                     </div>
 
-                    {/* Separator colon — hidden on last */}
-                    {!isLast && (
-                      <div
-                        className="hidden"
-                        aria-hidden
-                      />
-                    )}
+                    {/* Separator — hidden on last */}
+                    {!isLast && <div className="hidden" aria-hidden />}
                   </React.Fragment>
                 );
               })}
@@ -217,29 +228,36 @@ export default function EventCountdown() {
 
           {/* Status row */}
           {!isLive && (
-            <div className="flex items-center justify-center gap-2.5 mt-7">
+            <div className="flex flex-col items-center gap-2 mt-7">
+              <div className="flex items-center justify-center gap-2.5">
+                <span
+                  className="w-2 h-2 rounded-full flex-shrink-0 animate-pulse"
+                  style={{
+                    background: isWarning ? "#ff6584" : "#C0FF00",
+                    boxShadow: isWarning ? "0 0 8px #ff6584" : "0 0 8px #C0FF00",
+                  }}
+                />
+                <span
+                  className="font-body text-[10px] sm:text-xs tracking-[0.25em] uppercase"
+                  style={{ color: "rgba(255,255,255,0.3)" }}
+                >
+                  {isWarning
+                    ? "⚠️  FINAL HOURS — SUBMIT NOW!"
+                    : "HACKATHON IN PROGRESS · SUBMISSION DEADLINE FRI 18 APR"}
+                </span>
+              </div>
+
+              {/* Elapsed / remaining micro-label */}
               <span
-                className="w-2 h-2 rounded-full flex-shrink-0 animate-pulse"
-                style={{
-                  background: isWarning ? "#ff6584" : "#C0FF00",
-                  boxShadow: isWarning
-                    ? "0 0 8px #ff6584"
-                    : "0 0 8px #C0FF00",
-                }}
-              />
-              <span
-                className="font-body text-[10px] sm:text-xs tracking-[0.25em] uppercase"
-                style={{ color: "rgba(255,255,255,0.3)" }}
+                className="font-body text-[9px] sm:text-[10px] tracking-[0.2em] uppercase"
+                style={{ color: "rgba(255,255,255,0.18)" }}
               >
-                {isWarning ? "LAUNCHING SOON" : "LIVE COUNTDOWN · THU 17 APR 2026"}
+                {`${Math.round(elapsed / 3_600_000)} / 26.5 hrs elapsed`}
               </span>
             </div>
           )}
         </div>
       </div>
-
-      {/* Colons overlay — positioned between digit boxes */}
-      {/* (handled via CSS absolute since grid doesn't support easy in-between) */}
     </section>
   );
 }
